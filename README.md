@@ -211,11 +211,14 @@ key_type="rsa" \
 key_bits=4096 \
 key_usage="DigitalSignature,KeyEncipherment" \
 ext_key_usage="ClientAuth" \
-max_ttl=8760h \
-ttl=720h \
+max_ttl=8760h # 1 year max TTL \
+ttl=720h # 1 month default TTL \
 no_store=false \
 issuer_ref="$(vault read -field=default pki/config/issuers)"
 
 # Issue a certificate for a specific OpenVPN user
 vault write -format=json pki/issue/openvpn-client common_name="jon.doe" ttl="24h"
 ```
+
+# Disclaimer
+This document has been made with the help of NotbookLM
